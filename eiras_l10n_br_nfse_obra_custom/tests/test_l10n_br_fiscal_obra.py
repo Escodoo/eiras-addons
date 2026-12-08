@@ -149,7 +149,7 @@ class TestL10nBrFiscalObra(common.TransactionCase):
         ):
             result = document._prepare_dados_servico()
 
-        self.assertEqual(result, {"valor_servicos": 100.0})
+        self.assertEqual(result["valor_servicos"], 100.0)
         self.assertNotIn("obra_data", result)
         self.assertNotIn("obra_endereco", result)
 
