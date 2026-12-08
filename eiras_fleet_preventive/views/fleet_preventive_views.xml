@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="fleet_preventive_plan_view_tree" model="ir.ui.view">
+        <field name="name">fleet.preventive.plan.tree</field>
+        <field name="model">fleet.preventive.plan</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="unit" />
+                <field name="warning_margin" />
+                <field name="tolerance_margin" />
+            </tree>
+        </field>
+    </record>
+    <record id="fleet_preventive_plan_view_form" model="ir.ui.view">
+        <field name="name">fleet.preventive.plan.form</field>
+        <field name="model">fleet.preventive.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="unit" />
+                        <field name="warning_margin" />
+                        <field name="tolerance_margin" />
+                    </group>
+                    <field name="cycle_ids">
+                        <tree>
+                            <field name="name" />
+                            <field name="interval" />
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="name" />
+                                <field name="interval" />
+                            </group>
+                            <field name="checklist" />
+                        </form>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fleet_preventive_plan_action" model="ir.actions.act_window">
+        <field name="name">Preventive Maintenance Plans</field>
+        <field name="res_model">fleet.preventive.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem
+        id="fleet_preventive_plan_menu"
+        action="fleet_preventive_plan_action"
+        parent="fleet.fleet_configuration"
+        groups="fleet.fleet_group_manager"
+        sequence="35"
+    />
+
+    <record id="fleet_preventive_category_view_tree" model="ir.ui.view">
+        <field name="name">fleet.vehicle.model.category.preventive.tree</field>
+        <field name="model">fleet.vehicle.model.category</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_model_category_view_tree" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="preventive_plan_id" />
+            </field>
+        </field>
+    </record>
+    <record id="fleet_preventive_category_view_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.model.category.preventive.form</field>
+        <field name="model">fleet.vehicle.model.category</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_model_category_view_form" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="preventive_plan_id" />
+            </field>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_preventive_view_tree" model="ir.ui.view">
+        <field name="name">fleet.vehicle.preventive.tree</field>
+        <field name="model">fleet.vehicle.preventive</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="last_reading_id" invisible="1" />
+                <field name="vehicle_id" />
+                <field name="category_id" />
+                <field name="location" />
+                <field name="unit" />
+                <field
+                    name="current_reading"
+                    attrs="{'invisible': [('last_reading_id', '=', False)]}"
+                />
+                <field name="reading_date" optional="hide" />
+                <field
+                    name="next_service_reading"
+                    attrs="{'invisible': [('next_service_reading', '=', 0)]}"
+                />
+                <field
+                    name="balance"
+                    attrs="{'invisible': [('status', '=', 'missing')]}"
+                />
+                <field
+                    name="status"
+                    widget="badge"
+                    decoration-info="status == 'to_schedule'"
+                    decoration-warning="status == 'tolerance'"
+                    decoration-danger="status == 'overdue'"
+                    decoration-muted="status == 'missing'"
+                    decoration-success="status == 'ok'"
+                />
+                <field name="alert_user_id" optional="hide" />
+            </tree>
+        </field>
+    </record>
+    <record id="fleet_vehicle_preventive_view_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.preventive.form</field>
+        <field name="model">fleet.vehicle.preventive</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_open_preventive_request"
+                        type="object"
+                        string="Open Preventive Request"
+                        class="oe_highlight"
+                        groups="fleet.fleet_group_manager"
+                    />
+                </header>
+                <sheet>
+                    <field name="active" invisible="1" />
+                    <field name="last_reading_id" invisible="1" />
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="bg-danger"
+                        attrs="{'invisible': [('active', '=', True)]}"
+                    />
+                    <group>
+                        <group>
+                            <field
+                                name="vehicle_id"
+                                options="{'no_create': True}"
+                                attrs="{'readonly': [('id', '!=', False)]}"
+                            />
+                            <field name="model_id" />
+                            <field name="category_id" />
+                            <field name="location" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                        <group>
+                            <field name="status" widget="badge" />
+                            <field name="unit" />
+                            <field
+                                name="current_reading"
+                                attrs="{'invisible': [('last_reading_id', '=', False)]}"
+                            />
+                            <field name="reading_date" />
+                            <field name="next_service_reading" />
+                            <field name="next_cycle_ids" widget="many2many_tags" />
+                            <field
+                                name="balance"
+                                attrs="{'invisible': [('status', '=', 'missing')]}"
+                            />
+                        </group>
+                    </group>
+                    <group string="Settings">
+                        <group>
+                            <field name="plan_id" />
+                            <field
+                                name="plan_override_id"
+                                options="{'no_create': True}"
+                            />
+                            <field name="target_reading" />
+                        </group>
+                        <group>
+                            <field name="alert_user_id" />
+                            <field
+                                name="responsible_id"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                    </group>
+                    <notebook groups="fleet.fleet_group_manager">
+                        <page string="Maintenance Requests">
+                            <field name="request_ids" readonly="1">
+                                <tree>
+                                    <field name="name" />
+                                    <field name="fleet_preventive_target" />
+                                    <field name="stage_id" />
+                                    <field name="archive" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="fleet_vehicle_preventive_view_search" model="ir.ui.view">
+        <field name="name">fleet.vehicle.preventive.search</field>
+        <field name="model">fleet.vehicle.preventive</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="vehicle_id" />
+                <field name="category_id" />
+                <field name="location" />
+                <filter
+                    name="requires_attention"
+                    string="Needs Attention"
+                    domain="[('status', 'in', ['to_schedule', 'tolerance', 'overdue'])]"
+                />
+                <separator />
+                <filter
+                    name="to_schedule"
+                    string="Schedule a stop"
+                    domain="[('status', '=', 'to_schedule')]"
+                />
+                <filter
+                    name="tolerance"
+                    string="Within tolerance"
+                    domain="[('status', '=', 'tolerance')]"
+                />
+                <filter
+                    name="overdue"
+                    string="Overdue"
+                    domain="[('status', '=', 'overdue')]"
+                />
+                <filter
+                    name="missing"
+                    string="Missing data"
+                    domain="[('status', '=', 'missing')]"
+                />
+                <separator />
+                <filter
+                    name="archived"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_status"
+                        string="Status"
+                        context="{'group_by': 'status'}"
+                    />
+                    <filter
+                        name="group_category"
+                        string="Category"
+                        context="{'group_by': 'category_id'}"
+                    />
+                    <filter
+                        name="group_location"
+                        string="Location / work site"
+                        context="{'group_by': 'location'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="fleet_vehicle_preventive_action" model="ir.actions.act_window">
+        <field name="name">Preventive Maintenance</field>
+        <field name="res_model">fleet.vehicle.preventive</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('vehicle_active', '=', True)]</field>
+        <field name="search_view_id" ref="fleet_vehicle_preventive_view_search" />
+    </record>
+    <menuitem
+        id="fleet_vehicle_preventive_menu"
+        action="fleet_vehicle_preventive_action"
+        parent="fleet.fleet_vehicles"
+        groups="fleet.fleet_group_user"
+        sequence="4"
+    />
+    <record id="maintenance_request_view_form_fleet_preventive" model="ir.ui.view">
+        <field name="name">maintenance.request.form.fleet.preventive</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form" />
+        <field name="arch" type="xml">
+            <field name="maintenance_type" position="attributes">
+                <attribute
+                    name="attrs"
+                >{'readonly': [('fleet_preventive_id', '!=', False)]}</attribute>
+            </field>
+            <field name="equipment_id" position="after">
+                <field name="fleet_preventive_id" invisible="1" />
+                <field
+                    name="fleet_preventive_vehicle_id"
+                    attrs="{'invisible': [('fleet_preventive_id', '=', False)]}"
+                    options="{'no_open': True}"
+                />
+                <field
+                    name="fleet_preventive_plan_id"
+                    attrs="{'invisible': [('fleet_preventive_id', '=', False)]}"
+                    options="{'no_open': True}"
+                />
+                <field
+                    name="fleet_preventive_target"
+                    attrs="{'invisible': [('fleet_preventive_id', '=', False)]}"
+                />
+                <field
+                    name="fleet_preventive_unit"
+                    attrs="{'invisible': [('fleet_preventive_id', '=', False)]}"
+                />
+            </field>
+            <xpath expr="//field[@name='company_id'][@groups]" position="attributes">
+                <attribute
+                    name="attrs"
+                >{'readonly': [('fleet_preventive_id', '!=', False)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
