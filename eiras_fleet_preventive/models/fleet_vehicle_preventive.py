@@ -71,6 +71,8 @@ class FleetVehiclePreventive(models.Model):
     alert_user_id = fields.Many2one(
         "res.users", string="Alert Recipient", compute="_compute_alert_user_id"
     )
+    # What the last alert reported, so that dismissing it is respected.
+    alert_key = fields.Char(string="Last Alert Reference", readonly=True, copy=False)
     unit = fields.Selection(related="plan_id.unit")
     target_reading = fields.Float(
         string="Initial Service Target",
@@ -375,6 +377,7 @@ class FleetVehiclePreventive(models.Model):
             [("vehicle_active", "=", True), ("status", "in", list(ALERT_STATUSES))]
         )
         manager_group = self.env.ref("fleet.fleet_group_manager")
+        alerted = self.browse()
         for tracking in candidates:
             user = tracking.alert_user_id
             if (
@@ -387,12 +390,28 @@ class FleetVehiclePreventive(models.Model):
             localized_env = tracking.with_context(lang=user.lang).env
             labels = dict(self._fields["status"]._description_selection(localized_env))
             summary = labels[tracking.status]
-            if not activity:
+            alert_key = "{}:{}:{}:{}".format(
+                tracking.target_revision,
+                tracking.next_service_reading,
+                tracking.status,
+                user.id,
+            )
+            is_news = tracking.alert_key != alert_key
+            if activity:
+                if activity.user_id != user or activity.summary != summary:
+                    activity.write({"user_id": user.id, "summary": summary})
+            elif is_news:
                 tracking.activity_schedule(
                     ACTIVITY_TYPE, summary=summary, user_id=user.id
                 )
-            elif activity.user_id != user or activity.summary != summary:
-                activity.write({"user_id": user.id, "summary": summary})
+            if is_news:
+                tracking.alert_key = alert_key
+            alerted |= tracking
         self.env["mail.activity"].browse(
             [activity.id for activity in activities_by_tracking.values()]
         ).unlink()
+        # Without a pending alert, the same situation counts as new if it returns.
+        previous = self.with_context(active_test=False).search(
+            [("alert_key", "!=", False)]
+        )
+        (previous - alerted).write({"alert_key": False})

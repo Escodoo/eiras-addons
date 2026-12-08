@@ -464,3 +464,90 @@ class TestPreventiveMaintenance(TransactionCase):
         self.assertEqual(self._open_request(), request)
         self._repair(request)
         self.assertEqual(self.tracking.next_service_reading, 120000)
+
+    def test_completed_request_cannot_be_reopened_beside_an_open_one(self):
+        first = self._completed_light_request()
+        second = self._open_request()
+        with self.assertRaises(UserError):
+            first.with_user(self.manager).reset_equipment_request()
+        with self.assertRaises(UserError):
+            first.with_user(self.manager).stage_id = self.env.ref("maintenance.stage_1")
+        self.assertTrue(first.stage_id.done)
+        self.assertEqual(self.tracking.next_service_reading, 70000)
+        self.assertEqual(self._open_request(), second)
+
+        second.archive_equipment_request()
+        first.with_user(self.manager).reset_equipment_request()
+        self.assertEqual(self.tracking.next_service_reading, 60000)
+
+    def test_second_open_request_is_refused_after_a_plan_change(self):
+        self._use_official_plan("light", 60000)
+        self._log_reading(59900)
+        cancelled = self._open_request()
+        cancelled.archive_equipment_request()
+        self.tracking.plan_override_id = self.env.ref(
+            "eiras_fleet_preventive.fleet_preventive_plan_medium"
+        )
+        newer = self._open_request()
+        self.assertNotEqual(newer, cancelled)
+        with self.assertRaises(UserError):
+            cancelled.with_user(self.manager).reset_equipment_request()
+        self.assertTrue(cancelled.archive)
+
+        self.tracking.plan_override_id = self.env.ref(
+            "eiras_fleet_preventive.fleet_preventive_plan_heavy"
+        )
+        with self.assertRaises(UserError):
+            self.env["maintenance.request"].create(
+                {"name": "Duplicate", "fleet_preventive_id": self.tracking.id}
+            )
+        self.assertEqual(self.tracking.request_ids, cancelled | newer)
+
+    def test_milestone_between_cycles_lists_the_basic_services(self):
+        self._use_official_plan("heavy", 230000)
+        self._log_reading(228500)
+        self.assertEqual(self.tracking.next_cycle_ids.mapped("interval"), [20000])
+        request = self._open_request()
+        self.assertEqual(request.description.count("<li>"), 8)
+        # The warning about the milestone comes before the usual [T] note.
+        self.assertEqual(request.description.count("<p>"), 2)
+
+        self._repair(request)
+        self.assertEqual(self.tracking.next_service_reading, 240000)
+        self.assertEqual(self._open_request().description.count("<p>"), 1)
+
+    def test_dismissed_alert_returns_only_when_it_changes(self):
+        sync = self.tracking_model._cron_sync_preventive_activities
+        self._log_reading(148604)
+        sync()
+        self._activities().action_feedback()
+        sync()
+        self.assertFalse(self._activities())
+
+        # A worse status is news again; cancelling the activity also dismisses it.
+        self._log_reading(151001)
+        sync()
+        self.assertEqual(len(self._activities()), 1)
+        self._activities().unlink()
+        sync()
+        self.assertFalse(self._activities())
+
+        # So is a new recipient or a new milestone.
+        other_manager = new_test_user(
+            self.env, login="preventive_other", groups="fleet.fleet_group_manager"
+        )
+        self.tracking.responsible_id = other_manager
+        sync()
+        self.assertEqual(self._activities().user_id, other_manager)
+        self._activities().action_feedback()
+        self.tracking.target_reading = 149000
+        sync()
+        self.assertEqual(len(self._activities()), 1)
+
+        # Leaving the alert statuses forgets what was dismissed.
+        self._activities().action_feedback()
+        self._log_reading(140000)
+        sync()
+        self._log_reading(151001)
+        sync()
+        self.assertEqual(len(self._activities()), 1)

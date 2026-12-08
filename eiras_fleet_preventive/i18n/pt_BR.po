@@ -464,6 +464,31 @@ msgstr ""
 
 #. module: eiras_fleet_preventive
 #: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+#, python-format
+msgid ""
+"%s already has an open preventive request. Complete or cancel it before "
+"opening another one."
+msgstr ""
+"%s já tem uma OS preventiva aberta. Conclua ou cancele essa OS antes de abrir "
+"outra."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid ""
+"This milestone does not match any cycle of the plan, so only the basic "
+"services are listed. Check whether complementary services are due."
+msgstr ""
+"Este marco não coincide com nenhum ciclo do plano, por isso apenas os "
+"serviços básicos foram listados. Verifique se há serviços complementares a "
+"fazer."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__alert_key
+msgid "Last Alert Reference"
+msgstr "Referência do último alerta"
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
 msgid "This vehicle is not ready for a preventive request."
 msgstr "Este veículo ainda não está configurado para abrir uma OS preventiva."
 
