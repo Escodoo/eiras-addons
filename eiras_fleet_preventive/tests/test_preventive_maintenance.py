@@ -1,6 +1,7 @@
 # Copyright 2026 - TODAY, Escodoo
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import Form, TransactionCase, new_test_user
 
@@ -149,6 +150,70 @@ class TestPreventiveMaintenance(TransactionCase):
             with self.subTest(value=value):
                 reading.value = value
                 self.assertEqual(self.tracking.status, status)
+
+    def test_confirmed_vehicle_exceptions_keep_category_plans(self):
+        for code, category_code, interval, reading, target, status in (
+            ("CB07", "heavy", 10000, 514484, 510000, "overdue"),
+            ("CC32", "medium", 15000, 25245, 30000, "ok"),
+            ("CC33", "medium", 15000, 16438, 15000, "overdue"),
+        ):
+            with self.subTest(vehicle=code):
+                category_plan = self.env.ref(
+                    f"eiras_fleet_preventive.fleet_preventive_plan_{category_code}"
+                )
+                category = self.env["fleet.vehicle.model.category"].create(
+                    {
+                        "name": f"Exception test {code}",
+                        "preventive_plan_id": category_plan.id,
+                    }
+                )
+                vehicle = self.env["fleet.vehicle"].create(
+                    {
+                        "model_id": self.vehicle_model.id,
+                        "license_plate": code,
+                        "category_id": category.id,
+                        "manager_id": self.manager.id,
+                    }
+                )
+                basic_cycle = category_plan.cycle_ids[:1]
+                exception = self.env["fleet.preventive.plan"].create(
+                    {
+                        "name": f"Internal test plan for {code}",
+                        "unit": category_plan.unit,
+                        "warning_margin": category_plan.warning_margin,
+                        "tolerance_margin": category_plan.tolerance_margin,
+                        "cycle_ids": [
+                            Command.create(
+                                {
+                                    "name": basic_cycle.name,
+                                    "interval": interval,
+                                    "checklist": basic_cycle.checklist,
+                                }
+                            )
+                        ],
+                    }
+                )
+                tracking = self.tracking_model.with_user(self.manager).create(
+                    {
+                        "vehicle_id": vehicle.id,
+                        "plan_override_id": exception.id,
+                        "target_reading": target,
+                    }
+                )
+                self.odometer_model.create({"vehicle_id": vehicle.id, "value": reading})
+
+                self.assertEqual(category.preventive_plan_id, category_plan)
+                self.assertEqual(tracking.plan_id, exception)
+                self.assertEqual(tracking.status, status)
+                self.assertEqual(tracking.balance, target - reading)
+
+                action = tracking.action_open_preventive_request()
+                request = self.env["maintenance.request"].browse(action["res_id"])
+                self.assertEqual(request.fleet_preventive_plan_id, exception)
+                self.assertEqual(request.fleet_preventive_target, target)
+                self.assertIn("<li>", request.description)
+                request.stage_id = self.env.ref("maintenance.stage_3")
+                self.assertEqual(tracking.next_service_reading, target + interval)
 
     def test_latest_dated_reading_and_removal(self):
         first = self._log_reading(147000, "2026-11-22")
