@@ -373,9 +373,13 @@ class TestPreventiveMaintenance(TransactionCase):
         first = self._completed_light_request()
         self.tracking.target_reading = 50000
         self.tracking.target_reading = 60000
-        self._open_request()
-        with self.assertRaisesRegex(UserError, "newer preventive request"):
+        newer = self._open_request()
+        with self.assertRaises(UserError) as raised:
             first.with_user(self.manager).reset_equipment_request()
+
+        self.assertIs(type(raised.exception), UserError)
+        self.assertTrue(first.done)
+        self.assertEqual(self._open_request(), newer)
 
     def test_plain_technician_can_complete_an_open_request(self):
         technician = new_test_user(
