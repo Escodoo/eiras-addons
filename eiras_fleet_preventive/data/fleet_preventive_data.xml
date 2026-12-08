@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="fleet_preventive_plan_kilometers" model="fleet.preventive.plan">
+        <field name="name">Vehicles by mileage</field>
+        <field name="unit">kilometers</field>
+        <field name="warning_margin">2000</field>
+        <field name="tolerance_margin">1000</field>
+    </record>
+    <record id="fleet_preventive_plan_hours" model="fleet.preventive.plan">
+        <field name="name">Equipment by hours</field>
+        <field name="unit">hours</field>
+        <field name="warning_margin">50</field>
+        <field name="tolerance_margin">50</field>
+    </record>
+
+    <!-- Official EIRAS service schedule and checklist. -->
+    <record id="fleet_preventive_plan_light" model="fleet.preventive.plan">
+        <field name="name">Light Vehicles</field>
+        <field name="unit">kilometers</field>
+        <field name="warning_margin">2000</field>
+        <field name="tolerance_margin">1000</field>
+    </record>
+    <record id="fleet_preventive_cycle_light_10000" model="fleet.preventive.plan.cycle">
+        <field name="name">Basic</field>
+        <field name="plan_id" ref="fleet_preventive_plan_light" />
+        <field name="interval">10000</field>
+        <field name="checklist">Motor: Óleo motor + filtro (se vencidos)  [T]
+Motor: Vazamentos e níveis
+Freios: Discos/pastilhas, fluido e vazamentos
+Pneus: Desgaste, calibragem e estepe
+Rodagem: Direção, suspensão e coifas
+Elétrica: Luzes, bateria e limpadores
+Filtros: Ar e cabine: condição / troca se devida  [T]
+Motor: Correias visíveis e arrefecimento</field>
+    </record>
+    <record id="fleet_preventive_cycle_light_20000" model="fleet.preventive.plan.cycle">
+        <field name="name">Intermediate</field>
+        <field name="plan_id" ref="fleet_preventive_plan_light" />
+        <field name="interval">20000</field>
+        <field name="checklist">Motor: Óleo motor + filtro (se vencidos)  [T]
+Motor: Vazamentos e níveis
+Freios: Discos/pastilhas, fluido e vazamentos
+Pneus: Desgaste, calibragem e estepe
+Rodagem: Direção, suspensão e coifas
+Elétrica: Luzes, bateria e limpadores
+Filtros: Ar e cabine: condição / troca se devida  [T]
+Motor: Correias visíveis e arrefecimento
+Freios: Medir desgaste; verificar mangueiras
+Rodagem: Conferir folgas, pneus e geometria
+Transmissão: Coifas, semieixos e coxins
+Diagnóstico: Ler falhas, conferir alertas e histórico</field>
+    </record>
+    <record id="fleet_preventive_cycle_light_60000" model="fleet.preventive.plan.cycle">
+        <field name="name">Major</field>
+        <field name="plan_id" ref="fleet_preventive_plan_light" />
+        <field name="interval">60000</field>
+        <field name="checklist">Motor: Óleo motor + filtro (se vencidos)  [T]
+Motor: Vazamentos e níveis
+Freios: Discos/pastilhas, fluido e vazamentos
+Pneus: Desgaste, calibragem e estepe
+Rodagem: Direção, suspensão e coifas
+Elétrica: Luzes, bateria e limpadores
+Filtros: Ar e cabine: condição / troca se devida  [T]
+Motor: Correias visíveis e arrefecimento
+Freios: Medir desgaste; verificar mangueiras
+Rodagem: Conferir folgas, pneus e geometria
+Transmissão: Coifas, semieixos e coxins
+Diagnóstico: Ler falhas, conferir alertas e histórico
+Correias: Sincronismo e tensores: prazo do motor  [T]
+Motor: Bomba d’água, polias e coxins
+Arrefecimento: Mangueiras, fluido e estanqueidade
+Transmissão: Óleo de câmbio e embreagem: prazo  [T]
+Motor: Velas / ignição, se equipado: prazo  [T]</field>
+    </record>
+    <record id="fleet_preventive_plan_medium" model="fleet.preventive.plan">
+        <field name="name">Medium Utility Vehicles</field>
+        <field name="unit">kilometers</field>
+        <field name="warning_margin">2000</field>
+        <field name="tolerance_margin">1000</field>
+    </record>
+    <record
+        id="fleet_preventive_cycle_medium_10000"
+        model="fleet.preventive.plan.cycle"
+    >
+        <field name="name">Basic</field>
+        <field name="plan_id" ref="fleet_preventive_plan_medium" />
+        <field name="interval">10000</field>
+        <field name="checklist">Motor: Óleo motor + filtro (se vencidos)  [T]
+Diesel: Filtro combustível/água: prazo do motor  [T]
+Motor: Vazamentos, mangueiras e arrefecimento
+Admissão: Filtro de ar, dutos e restrição
+Freios: Freios e pneus (inclusive carga)
+Rodagem: Direção, suspensão e coifas
+Elétrica: Luzes, bateria e acessórios
+Correias: Inspeção visual segura</field>
+    </record>
+    <record
+        id="fleet_preventive_cycle_medium_20000"
+        model="fleet.preventive.plan.cycle"
+    >
+        <field name="name">Intermediate</field>
+        <field name="plan_id" ref="fleet_preventive_plan_medium" />
+        <field name="interval">20000</field>
+        <field name="checklist">Motor: Óleo motor + filtro (se vencidos)  [T]
+Diesel: Filtro combustível/água: prazo do motor  [T]
+Motor: Vazamentos, mangueiras e arrefecimento
+Admissão: Filtro de ar, dutos e restrição
+Freios: Freios e pneus (inclusive carga)
+Rodagem: Direção, suspensão e coifas
+Elétrica: Luzes, bateria e acessórios
+Correias: Inspeção visual segura
+Freios: Medições e linhas hidráulicas
+Transmissão: Cardã, cruzetas, embreagem e fixações
+Tração: 4x4 e diferencial (se equipado)
+Diagnóstico: Falhas, emissões e alertas no painel</field>
+    </record>
+    <record
+        id="fleet_preventive_cycle_medium_60000"
+        model="fleet.preventive.plan.cycle"
+    >
+        <field name="name">Major</field>
+        <field name="plan_id" ref="fleet_preventive_plan_medium" />
+        <field name="interval">60000</field>
+        <field name="checklist">Motor: Óleo motor + filtro (se vencidos)  [T]
+Diesel: Filtro combustível/água: prazo do motor  [T]
+Motor: Vazamentos, mangueiras e arrefecimento
+Admissão: Filtro de ar, dutos e restrição
+Freios: Freios e pneus (inclusive carga)
+Rodagem: Direção, suspensão e coifas
+Elétrica: Luzes, bateria e acessórios
+Correias: Inspeção visual segura
+Freios: Medições e linhas hidráulicas
+Transmissão: Cardã, cruzetas, embreagem e fixações
+Tração: 4x4 e diferencial (se equipado)
+Diagnóstico: Falhas, emissões e alertas no painel
+Correias: Comando / acessórios / tensores: prazo  [T]
+Motor: Turbo, intercooler e mangueiras
+Arrefecimento: Bomba, radiador e líquido: prazo  [T]
+Transmissão: Óleo câmbio / diferencial: prazo  [T]
+Motor: Coxins, suportes e alimentação</field>
+    </record>
+    <record id="fleet_preventive_plan_heavy" model="fleet.preventive.plan">
+        <field name="name">Heavy Vehicles</field>
+        <field name="unit">kilometers</field>
+        <field name="warning_margin">2000</field>
+        <field name="tolerance_margin">1000</field>
+    </record>
+    <record id="fleet_preventive_cycle_heavy_20000" model="fleet.preventive.plan.cycle">
+        <field name="name">Basic</field>
+        <field name="plan_id" ref="fleet_preventive_plan_heavy" />
+        <field name="interval">20000</field>
+        <field name="checklist">Motor: Óleo e filtros conforme prazo do motor  [T]
+Diesel: Filtros, água no diesel e vazamentos  [T]
+Motor: Arrefecimento, correias e vazamentos
+Freios: Lonas/pastilhas, linhas e pressão de ar
+Pneus: Desgaste, calibragem e fixação rodas
+Direção: Folgas, suspensão e amortecedores
+Elétrica: Luzes, bateria e sinalização
+Chassi: Fixações gerais e implemento</field>
+    </record>
+    <record id="fleet_preventive_cycle_heavy_60000" model="fleet.preventive.plan.cycle">
+        <field name="name">Intermediate</field>
+        <field name="plan_id" ref="fleet_preventive_plan_heavy" />
+        <field name="interval">60000</field>
+        <field name="checklist">Motor: Óleo e filtros conforme prazo do motor  [T]
+Diesel: Filtros, água no diesel e vazamentos  [T]
+Motor: Arrefecimento, correias e vazamentos
+Freios: Lonas/pastilhas, linhas e pressão de ar
+Pneus: Desgaste, calibragem e fixação rodas
+Direção: Folgas, suspensão e amortecedores
+Elétrica: Luzes, bateria e sinalização
+Chassi: Fixações gerais e implemento
+Freios: Secador ar, reservatórios e válvulas
+Transmissão: Cardã, cruzetas, caixa e diferencial
+Chassi: Longarinas, suportes e trincas
+Emissões: ARLA / SCR / DPF, se equipado
+Motor: Turbo, intercooler e admissão</field>
+    </record>
+    <record
+        id="fleet_preventive_cycle_heavy_100000"
+        model="fleet.preventive.plan.cycle"
+    >
+        <field name="name">Major</field>
+        <field name="plan_id" ref="fleet_preventive_plan_heavy" />
+        <field name="interval">100000</field>
+        <field name="checklist">Motor: Óleo e filtros conforme prazo do motor  [T]
+Diesel: Filtros, água no diesel e vazamentos  [T]
+Motor: Arrefecimento, correias e vazamentos
+Freios: Lonas/pastilhas, linhas e pressão de ar
+Pneus: Desgaste, calibragem e fixação rodas
+Direção: Folgas, suspensão e amortecedores
+Elétrica: Luzes, bateria e sinalização
+Chassi: Fixações gerais e implemento
+Arrefecimento: Bomba / líquido e mangueiras: prazo  [T]
+Transmissão: Lubrificantes câmbio/diferencial: prazo  [T]
+Freios: Revisão funcional detalhada
+Chassi: Implemento, articulações e folgas</field>
+    </record>
+    <record id="fleet_preventive_plan_yellow" model="fleet.preventive.plan">
+        <field name="name">Heavy Equipment</field>
+        <field name="unit">hours</field>
+        <field name="warning_margin">50</field>
+        <field name="tolerance_margin">50</field>
+    </record>
+    <record id="fleet_preventive_cycle_yellow_500" model="fleet.preventive.plan.cycle">
+        <field name="name">Basic</field>
+        <field name="plan_id" ref="fleet_preventive_plan_yellow" />
+        <field name="interval">500</field>
+        <field name="checklist">Motor: Óleo + filtros, quando vencidos  [T]
+Diesel: Filtros e separador de água  [T]
+Motor: Arrefecimento, correias e vazamentos
+Hidráulico: Nível, cilindros, conexões e mangueiras
+Rodagem: Pneus / esteiras / roletes
+Implemento: Caçamba, lâmina, dentes e fixações
+Segurança: Alarmes, cinto, luzes e comandos
+Articulações: Pinos, buchas e folgas</field>
+    </record>
+    <record id="fleet_preventive_cycle_yellow_1000" model="fleet.preventive.plan.cycle">
+        <field name="name">Intermediate</field>
+        <field name="plan_id" ref="fleet_preventive_plan_yellow" />
+        <field name="interval">1000</field>
+        <field name="checklist">Motor: Óleo + filtros, quando vencidos  [T]
+Diesel: Filtros e separador de água  [T]
+Motor: Arrefecimento, correias e vazamentos
+Hidráulico: Nível, cilindros, conexões e mangueiras
+Rodagem: Pneus / esteiras / roletes
+Implemento: Caçamba, lâmina, dentes e fixações
+Segurança: Alarmes, cinto, luzes e comandos
+Articulações: Pinos, buchas e folgas
+Hidráulico: Estado do óleo e filtros: prazo  [T]
+Transmissão: Óleo / filtros / redução: prazo  [T]
+Estrutura: Chassi, soldas e articulações
+Motor: Admissão, turbo e pós-tratamento
+Rodagem: Redutores e comandos finais</field>
+    </record>
+    <record id="fleet_preventive_cycle_yellow_5000" model="fleet.preventive.plan.cycle">
+        <field name="name">Major</field>
+        <field name="plan_id" ref="fleet_preventive_plan_yellow" />
+        <field name="interval">5000</field>
+        <field name="checklist">Motor: Óleo + filtros, quando vencidos  [T]
+Diesel: Filtros e separador de água  [T]
+Motor: Arrefecimento, correias e vazamentos
+Hidráulico: Nível, cilindros, conexões e mangueiras
+Rodagem: Pneus / esteiras / roletes
+Implemento: Caçamba, lâmina, dentes e fixações
+Segurança: Alarmes, cinto, luzes e comandos
+Articulações: Pinos, buchas e folgas
+Hidráulico: Estado do óleo e filtros: prazo  [T]
+Transmissão: Óleo / filtros / redução: prazo  [T]
+Estrutura: Chassi, soldas e articulações
+Motor: Admissão, turbo e pós-tratamento
+Rodagem: Redutores e comandos finais
+Hidráulico: Teste de pressão/fluxo por técnico
+Arrefecimento: Radiador, bomba e fluido: prazo  [T]
+Transmissão: Redutores / diferenciais: prazo  [T]
+Implemento: Medição pinos/buchas e trincas</field>
+    </record>
+
+    <record id="mail_activity_type_preventive" model="mail.activity.type">
+        <field name="name">Preventive Maintenance</field>
+        <field name="res_model">fleet.vehicle.preventive</field>
+        <field name="icon">fa-wrench</field>
+    </record>
+    <record id="ir_cron_sync_preventive_activities" model="ir.cron">
+        <field name="name">Fleet: Sync Preventive Maintenance Activities</field>
+        <field name="model_id" ref="model_fleet_vehicle_preventive" />
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_preventive_activities()</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False" />
+    </record>
+</odoo>
