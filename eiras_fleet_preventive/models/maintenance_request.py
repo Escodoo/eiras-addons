@@ -183,9 +183,7 @@ class MaintenanceRequest(models.Model):
                         "in the manufacturer's manual."
                     )
                 ]
-                if not tracking.plan_id._cycles_matching_milestone(
-                    tracking.next_service_reading
-                ):
+                if not tracking._cycles_due():
                     notes.insert(
                         0,
                         _(
