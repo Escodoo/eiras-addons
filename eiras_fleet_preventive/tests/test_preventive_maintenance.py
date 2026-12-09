@@ -503,18 +503,85 @@ class TestPreventiveMaintenance(TransactionCase):
             )
         self.assertEqual(self.tracking.request_ids, cancelled | newer)
 
-    def test_milestone_between_cycles_lists_the_basic_services(self):
-        self._use_official_plan("heavy", 230000)
-        self._log_reading(228500)
-        self.assertEqual(self.tracking.next_cycle_ids.mapped("interval"), [20000])
+    def test_target_below_the_main_interval_lists_the_basic_services_with_a_note(self):
+        self._use_official_plan("light", 5000)
+        self._log_reading(4800)
+        self.assertEqual(self.tracking.next_cycle_ids.mapped("interval"), [10000])
         request = self._open_request()
         self.assertEqual(request.description.count("<li>"), 8)
         # The warning about the milestone comes before the usual [T] note.
         self.assertEqual(request.description.count("<p>"), 2)
 
+    def test_next_service_adds_the_main_interval_to_the_last_one(self):
+        self._use_official_plan("heavy", 230000)
+        self._log_reading(228500)
+        self.assertEqual(self.tracking.next_cycle_ids.mapped("interval"), [20000])
+        request = self._open_request()
+        self.assertEqual(request.description.count("<li>"), 8)
+        self.assertEqual(request.description.count("<p>"), 1)
+
         self._repair(request)
-        self.assertEqual(self.tracking.next_service_reading, 240000)
-        self.assertEqual(self._open_request().description.count("<p>"), 1)
+        # An off-grid target stays as set, and the 60,000 km package is not skipped.
+        self.assertEqual(self.tracking.next_service_reading, 250000)
+        self.assertEqual(
+            self.tracking.next_cycle_ids.mapped("interval"), [20000, 60000]
+        )
+        self.assertEqual(self._open_request().description.count("<li>"), 13)
+
+    def _exception_plan(self, base_code, main_interval):
+        base = self.env.ref(f"eiras_fleet_preventive.fleet_preventive_plan_{base_code}")
+        plan = base.copy({"name": f"Exception {base_code} {main_interval}"})
+        plan.cycle_ids[:1].interval = main_interval
+        self.tracking.plan_override_id = plan
+        return plan
+
+    def test_fifteen_thousand_km_exception_keeps_the_packages_by_odometer(self):
+        self._exception_plan("medium", 15000)
+        self.tracking.target_reading = 30000
+        self._log_reading(29000)
+        for target, intervals in (
+            (30000, [15000, 20000]),
+            (45000, [15000, 20000]),
+            (60000, [15000, 20000, 60000]),
+            (75000, [15000]),
+        ):
+            with self.subTest(target=target):
+                self.assertEqual(self.tracking.next_service_reading, target)
+                self.assertEqual(
+                    self.tracking.next_cycle_ids.mapped("interval"), intervals
+                )
+                self._repair(self._open_request())
+
+    def test_ten_thousand_km_heavy_exception_adds_the_packages_when_due(self):
+        self._exception_plan("heavy", 10000)
+        self.tracking.target_reading = 510000
+        self._log_reading(509000)
+        self.assertEqual(self.tracking.next_cycle_ids.mapped("interval"), [10000])
+        self._repair(self._open_request())
+        self.assertEqual(self.tracking.next_service_reading, 520000)
+
+        self.tracking.target_reading = 600000
+        self.assertEqual(
+            self.tracking.next_cycle_ids.mapped("interval"), [10000, 60000, 100000]
+        )
+
+    def test_duplicated_plan_keeps_its_cycles(self):
+        plan = self.env.ref("eiras_fleet_preventive.fleet_preventive_plan_heavy")
+        duplicate = plan.copy()
+        self.assertEqual(
+            duplicate.cycle_ids.mapped("interval"), plan.cycle_ids.mapped("interval")
+        )
+        self.assertEqual(
+            duplicate.cycle_ids.mapped("checklist"), plan.cycle_ids.mapped("checklist")
+        )
+        self.assertFalse(duplicate.cycle_ids & plan.cycle_ids)
+
+    def test_cycles_tolerate_float_noise(self):
+        plan = self.env.ref("eiras_fleet_preventive.fleet_preventive_plan_light")
+        self.assertEqual(
+            plan._cycles_due(59999.9999999, 50000.0).mapped("interval"),
+            [10000, 20000, 60000],
+        )
 
     def test_dismissed_alert_returns_only_when_it_changes(self):
         sync = self.tracking_model._cron_sync_preventive_activities

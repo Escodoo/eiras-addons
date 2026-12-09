@@ -212,12 +212,40 @@ class FleetVehiclePreventive(models.Model):
                     target = 0
             tracking.next_service_reading = target
 
-    @api.depends("next_service_reading", "plan_id.cycle_ids.interval")
+    def _last_service_reading(self):
+        """Target of the last service done in the current schedule, if any."""
+        self.ensure_one()
+        completed = self.request_ids._filtered_completed_preventive().filtered(
+            lambda request: (
+                request.fleet_preventive_revision == self.target_revision
+                and request.fleet_preventive_unit == self.plan_id.unit
+            )
+        )
+        return max(completed.mapped("fleet_preventive_target"), default=None)
+
+    def _cycles_due(self):
+        self.ensure_one()
+        return self.plan_id._cycles_due(
+            self.next_service_reading, self._last_service_reading()
+        )
+
+    @api.depends(
+        "next_service_reading",
+        "target_revision",
+        "plan_id.unit",
+        "plan_id.cycle_ids.interval",
+        "request_ids.fleet_preventive_target",
+        "request_ids.fleet_preventive_revision",
+        "request_ids.stage_id.done",
+        "request_ids.archive",
+    )
     def _compute_next_cycle_ids(self):
         for tracking in self:
             plan = tracking.plan_id
             tracking.next_cycle_ids = (
-                plan._cycles_at_milestone(tracking.next_service_reading)
+                plan._cycles_at_milestone(
+                    tracking.next_service_reading, tracking._last_service_reading()
+                )
                 if plan
                 else False
             )
