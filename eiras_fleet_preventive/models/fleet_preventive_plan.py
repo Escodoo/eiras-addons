@@ -4,12 +4,17 @@
 from math import floor
 
 from odoo import fields, models
-from odoo.tools.float_utils import float_is_zero
+from odoo.tools.float_utils import float_round
 
 PREVENTIVE_UNITS = [
     ("kilometers", "km"),
     ("hours", "h"),
 ]
+
+
+def _multiples(reading, interval):
+    """How many multiples of the interval the reading has reached."""
+    return floor(float_round(reading / interval, precision_digits=6))
 
 
 class FleetPreventivePlan(models.Model):
@@ -29,7 +34,10 @@ class FleetPreventivePlan(models.Model):
     )
 
     cycle_ids = fields.One2many(
-        "fleet.preventive.plan.cycle", "plan_id", string="Maintenance Cycles"
+        "fleet.preventive.plan.cycle",
+        "plan_id",
+        string="Maintenance Cycles",
+        copy=True,
     )
 
     _sql_constraints = [
@@ -40,27 +48,41 @@ class FleetPreventivePlan(models.Model):
         ),
     ]
 
+    def _main_interval(self):
+        """Interval of the basic cycle, which sets the pace of the services."""
+        self.ensure_one()
+        return min(self.cycle_ids.mapped("interval"))
+
     def _next_milestone(self, reading):
+        # Each service restarts the count from where it was done.
         self.ensure_one()
-        return min(
-            (floor(reading / cycle.interval) + 1) * cycle.interval
-            for cycle in self.cycle_ids
-        )
+        return reading + self._main_interval()
 
-    def _cycles_matching_milestone(self, reading):
+    def _cycles_due(self, reading, previous=None):
+        """Cycles with a multiple of their interval after the previous service.
+
+        The packages follow the odometer, so one that falls between two services
+        is done at the first service after it. Without a previous service, the
+        window is one main interval long.
+        """
         self.ensure_one()
+        cycles = self.env["fleet.preventive.plan.cycle"]
+        if not reading or not self.cycle_ids:
+            return cycles
+        if previous is None:
+            previous = max(reading - self._main_interval(), 0)
         return self.cycle_ids.filtered(
-            lambda cycle: float_is_zero(reading % cycle.interval, precision_digits=6)
+            lambda cycle: _multiples(reading, cycle.interval)
+            > _multiples(previous, cycle.interval)
         )
 
-    def _cycles_at_milestone(self, reading):
+    def _cycles_at_milestone(self, reading, previous=None):
         self.ensure_one()
         if not reading:
             return self.env["fleet.preventive.plan.cycle"]
-        # A milestone between cycles still gets the basic (shortest) service.
+        # A target short of the main interval still gets the basic service.
         return (
-            self._cycles_matching_milestone(reading)
-            or self.cycle_ids.sorted("interval")[:1]
+            self._cycles_due(reading, previous) or self.cycle_ids.sorted("interval")[:1]
         )
 
 
