@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="fleet_vehicle_preventive_rule_company" model="ir.rule">
+        <field name="name">Fleet preventive maintenance across allowed companies</field>
+        <field name="model_id" ref="model_fleet_vehicle_preventive" />
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="fleet_vehicle_preventive_rule_user" model="ir.rule">
+        <field name="name">Fleet preventive maintenance for assigned vehicles</field>
+        <field name="model_id" ref="model_fleet_vehicle_preventive" />
+        <field name="groups" eval="[(4, ref('fleet.fleet_group_user'))]" />
+        <field
+            name="domain_force"
+        >[('vehicle_id.driver_id', '=', user.partner_id.id)]</field>
+    </record>
+    <record id="fleet_vehicle_preventive_rule_manager" model="ir.rule">
+        <field name="name">Fleet preventive maintenance for fleet managers</field>
+        <field name="model_id" ref="model_fleet_vehicle_preventive" />
+        <field name="groups" eval="[(4, ref('fleet.fleet_group_manager'))]" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="fleet_preventive_request_rule_manager" model="ir.rule">
+        <field name="name">Fleet managers can access fleet preventive requests</field>
+        <field name="model_id" ref="maintenance.model_maintenance_request" />
+        <field name="groups" eval="[(4, ref('fleet.fleet_group_manager'))]" />
+        <field name="domain_force">[('fleet_preventive_id', '!=', False)]</field>
+    </record>
+</odoo>
