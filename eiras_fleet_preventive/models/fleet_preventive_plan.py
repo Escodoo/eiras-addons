@@ -47,12 +47,20 @@ class FleetPreventivePlan(models.Model):
             for cycle in self.cycle_ids
         )
 
+    def _cycles_matching_milestone(self, reading):
+        self.ensure_one()
+        return self.cycle_ids.filtered(
+            lambda cycle: float_is_zero(reading % cycle.interval, precision_digits=6)
+        )
+
     def _cycles_at_milestone(self, reading):
         self.ensure_one()
         if not reading:
             return self.env["fleet.preventive.plan.cycle"]
-        return self.cycle_ids.filtered(
-            lambda cycle: float_is_zero(reading % cycle.interval, precision_digits=6)
+        # A milestone between cycles still gets the basic (shortest) service.
+        return (
+            self._cycles_matching_milestone(reading)
+            or self.cycle_ids.sorted("interval")[:1]
         )
 
 

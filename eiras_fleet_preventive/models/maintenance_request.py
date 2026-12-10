@@ -58,6 +58,26 @@ class MaintenanceRequest(models.Model):
             and request.stage_id != scrap_stage
         )
 
+    def _filtered_pending_preventive(self):
+        """Fleet preventive requests still waiting to be done."""
+        return self.filtered(
+            lambda request: request.fleet_preventive_id
+            and not request.archive
+            and not request.stage_id.done
+        )
+
+    def _check_single_pending_preventive(self):
+        """A vehicle has at most one pending preventive request."""
+        for tracking in self.sudo().fleet_preventive_id:
+            if len(tracking.request_ids._filtered_pending_preventive()) > 1:
+                raise UserError(
+                    _(
+                        "%s already has an open preventive request. Complete or "
+                        "cancel it before opening another one.",
+                        tracking.vehicle_id.display_name,
+                    )
+                )
+
     @api.ondelete(at_uninstall=False)
     def _unlink_except_completed_preventive(self):
         if self._filtered_completed_preventive():
@@ -157,11 +177,25 @@ class MaintenanceRequest(models.Model):
             )
             description = False
             if services:
-                description = Markup("<p>%s</p><ul>%s</ul>") % (
+                notes = [
                     _(
                         "For items marked [T], confirm the replacement interval "
                         "in the manufacturer's manual."
-                    ),
+                    )
+                ]
+                if not tracking.plan_id._cycles_matching_milestone(
+                    tracking.next_service_reading
+                ):
+                    notes.insert(
+                        0,
+                        _(
+                            "This milestone does not match any cycle of the plan, so "
+                            "only the basic services are listed. Check whether "
+                            "complementary services are due."
+                        ),
+                    )
+                description = Markup("%s<ul>%s</ul>") % (
+                    Markup("").join(Markup("<p>%s</p>") % note for note in notes),
                     Markup("").join(Markup("<li>%s</li>") % line for line in services),
                 )
             vals.update(
@@ -178,7 +212,9 @@ class MaintenanceRequest(models.Model):
                     "description": description,
                 }
             )
-        return super().create(vals_list)
+        requests = super().create(vals_list)
+        requests._filtered_pending_preventive()._check_single_pending_preventive()
+        return requests
 
     def write(self, vals):
         link_fields = {
@@ -204,7 +240,11 @@ class MaintenanceRequest(models.Model):
             )
         if "stage_id" in vals or vals.get("archive"):
             self._check_completed_preventive_change(vals)
+        may_reopen = self.browse()
+        if "stage_id" in vals or "archive" in vals:
+            may_reopen = self - self._filtered_pending_preventive()
         result = super().write(vals)
         if "stage_id" in vals or "archive" in vals:
             self._join_current_schedule()
+            may_reopen._filtered_pending_preventive()._check_single_pending_preventive()
         return result
