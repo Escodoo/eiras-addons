@@ -5,6 +5,8 @@ from unittest.mock import patch
 
 from odoo.tests import common
 
+from ..models.l10n_br_fiscal_document import L10nBrFiscalDocument
+
 RPS_INFO = {
     "cnpj": "11455184000109",
     "inscricao_municipal": "12345",
@@ -138,6 +140,10 @@ class TestL10nBrFiscalObra(common.TransactionCase):
         self.assertEqual(result["obra_endereco"], "via sem denominação")
         self.assertEqual(result["obra_data"], self.obra._prepare_obra_data())
 
+    @staticmethod
+    def _prepare_inherited_service_data(document):
+        return super(L10nBrFiscalDocument, document)._prepare_dados_servico()
+
     def test_prepare_dados_servico_without_obra_unaffected(self):
         document = self.env.ref("l10n_br_fiscal.demo_nfse_same_state")
         document.obra_id = False
@@ -145,11 +151,12 @@ class TestL10nBrFiscalObra(common.TransactionCase):
         with patch(
             "odoo.addons.l10n_br_nfse.models.document.Document."
             "_prepare_dados_servico",
-            return_value={"valor_servicos": 100.0},
+            side_effect=lambda: {"valor_servicos": 100.0},
         ):
+            inherited = self._prepare_inherited_service_data(document)
             result = document._prepare_dados_servico()
 
-        self.assertEqual(result, {"valor_servicos": 100.0})
+        self.assertEqual(result, inherited)
         self.assertNotIn("obra_data", result)
         self.assertNotIn("obra_endereco", result)
 
