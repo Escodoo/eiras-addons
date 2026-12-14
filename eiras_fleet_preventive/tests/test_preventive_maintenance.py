@@ -1,6 +1,7 @@
 # Copyright 2026 - TODAY, Escodoo
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import Form, TransactionCase, new_test_user
 
@@ -149,6 +150,70 @@ class TestPreventiveMaintenance(TransactionCase):
             with self.subTest(value=value):
                 reading.value = value
                 self.assertEqual(self.tracking.status, status)
+
+    def test_confirmed_vehicle_exceptions_keep_category_plans(self):
+        for code, category_code, interval, reading, target, status in (
+            ("CB07", "heavy", 10000, 514484, 510000, "overdue"),
+            ("CC32", "medium", 15000, 25245, 30000, "ok"),
+            ("CC33", "medium", 15000, 16438, 15000, "overdue"),
+        ):
+            with self.subTest(vehicle=code):
+                category_plan = self.env.ref(
+                    f"eiras_fleet_preventive.fleet_preventive_plan_{category_code}"
+                )
+                category = self.env["fleet.vehicle.model.category"].create(
+                    {
+                        "name": f"Exception test {code}",
+                        "preventive_plan_id": category_plan.id,
+                    }
+                )
+                vehicle = self.env["fleet.vehicle"].create(
+                    {
+                        "model_id": self.vehicle_model.id,
+                        "license_plate": code,
+                        "category_id": category.id,
+                        "manager_id": self.manager.id,
+                    }
+                )
+                basic_cycle = category_plan.cycle_ids[:1]
+                exception = self.env["fleet.preventive.plan"].create(
+                    {
+                        "name": f"Internal test plan for {code}",
+                        "unit": category_plan.unit,
+                        "warning_margin": category_plan.warning_margin,
+                        "tolerance_margin": category_plan.tolerance_margin,
+                        "cycle_ids": [
+                            Command.create(
+                                {
+                                    "name": basic_cycle.name,
+                                    "interval": interval,
+                                    "checklist": basic_cycle.checklist,
+                                }
+                            )
+                        ],
+                    }
+                )
+                tracking = self.tracking_model.with_user(self.manager).create(
+                    {
+                        "vehicle_id": vehicle.id,
+                        "plan_override_id": exception.id,
+                        "target_reading": target,
+                    }
+                )
+                self.odometer_model.create({"vehicle_id": vehicle.id, "value": reading})
+
+                self.assertEqual(category.preventive_plan_id, category_plan)
+                self.assertEqual(tracking.plan_id, exception)
+                self.assertEqual(tracking.status, status)
+                self.assertEqual(tracking.balance, target - reading)
+
+                action = tracking.action_open_preventive_request()
+                request = self.env["maintenance.request"].browse(action["res_id"])
+                self.assertEqual(request.fleet_preventive_plan_id, exception)
+                self.assertEqual(request.fleet_preventive_target, target)
+                self.assertIn("<li>", request.description)
+                request.stage_id = self.env.ref("maintenance.stage_3")
+                self.assertEqual(tracking.next_service_reading, target + interval)
 
     def test_latest_dated_reading_and_removal(self):
         first = self._log_reading(147000, "2026-11-22")
@@ -399,3 +464,90 @@ class TestPreventiveMaintenance(TransactionCase):
         self.assertEqual(self._open_request(), request)
         self._repair(request)
         self.assertEqual(self.tracking.next_service_reading, 120000)
+
+    def test_completed_request_cannot_be_reopened_beside_an_open_one(self):
+        first = self._completed_light_request()
+        second = self._open_request()
+        with self.assertRaises(UserError):
+            first.with_user(self.manager).reset_equipment_request()
+        with self.assertRaises(UserError):
+            first.with_user(self.manager).stage_id = self.env.ref("maintenance.stage_1")
+        self.assertTrue(first.stage_id.done)
+        self.assertEqual(self.tracking.next_service_reading, 70000)
+        self.assertEqual(self._open_request(), second)
+
+        second.archive_equipment_request()
+        first.with_user(self.manager).reset_equipment_request()
+        self.assertEqual(self.tracking.next_service_reading, 60000)
+
+    def test_second_open_request_is_refused_after_a_plan_change(self):
+        self._use_official_plan("light", 60000)
+        self._log_reading(59900)
+        cancelled = self._open_request()
+        cancelled.archive_equipment_request()
+        self.tracking.plan_override_id = self.env.ref(
+            "eiras_fleet_preventive.fleet_preventive_plan_medium"
+        )
+        newer = self._open_request()
+        self.assertNotEqual(newer, cancelled)
+        with self.assertRaises(UserError):
+            cancelled.with_user(self.manager).reset_equipment_request()
+        self.assertTrue(cancelled.archive)
+
+        self.tracking.plan_override_id = self.env.ref(
+            "eiras_fleet_preventive.fleet_preventive_plan_heavy"
+        )
+        with self.assertRaises(UserError):
+            self.env["maintenance.request"].create(
+                {"name": "Duplicate", "fleet_preventive_id": self.tracking.id}
+            )
+        self.assertEqual(self.tracking.request_ids, cancelled | newer)
+
+    def test_milestone_between_cycles_lists_the_basic_services(self):
+        self._use_official_plan("heavy", 230000)
+        self._log_reading(228500)
+        self.assertEqual(self.tracking.next_cycle_ids.mapped("interval"), [20000])
+        request = self._open_request()
+        self.assertEqual(request.description.count("<li>"), 8)
+        # The warning about the milestone comes before the usual [T] note.
+        self.assertEqual(request.description.count("<p>"), 2)
+
+        self._repair(request)
+        self.assertEqual(self.tracking.next_service_reading, 240000)
+        self.assertEqual(self._open_request().description.count("<p>"), 1)
+
+    def test_dismissed_alert_returns_only_when_it_changes(self):
+        sync = self.tracking_model._cron_sync_preventive_activities
+        self._log_reading(148604)
+        sync()
+        self._activities().action_feedback()
+        sync()
+        self.assertFalse(self._activities())
+
+        # A worse status is news again; cancelling the activity also dismisses it.
+        self._log_reading(151001)
+        sync()
+        self.assertEqual(len(self._activities()), 1)
+        self._activities().unlink()
+        sync()
+        self.assertFalse(self._activities())
+
+        # So is a new recipient or a new milestone.
+        other_manager = new_test_user(
+            self.env, login="preventive_other", groups="fleet.fleet_group_manager"
+        )
+        self.tracking.responsible_id = other_manager
+        sync()
+        self.assertEqual(self._activities().user_id, other_manager)
+        self._activities().action_feedback()
+        self.tracking.target_reading = 149000
+        sync()
+        self.assertEqual(len(self._activities()), 1)
+
+        # Leaving the alert statuses forgets what was dismissed.
+        self._activities().action_feedback()
+        self._log_reading(140000)
+        sync()
+        self._log_reading(151001)
+        sync()
+        self.assertEqual(len(self._activities()), 1)
