@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[eiras_account_custom](eiras_account_custom/) | 16.0.1.0.0 |  | Eiras Account Custom
+[eiras_account_custom](eiras_account_custom/) | 16.0.1.1.1 |  | Eiras Account Custom
 [eiras_fuel_stock_consume_custom](eiras_fuel_stock_consume_custom/) | 16.0.1.0.0 |  | Eiras customization for Fuel Stock Consume: adds initial and final register values to the fuel consumption
 [eiras_l10n_br_nfse_obra_custom](eiras_l10n_br_nfse_obra_custom/) | 16.0.1.1.1 |  | Adds construction site (Obra) data to invoices and sends it in the Focus NFe NFSe Municipal payload
 [eiras_purchase_custom](eiras_purchase_custom/) | 16.0.1.0.0 |  | Eiras Purchase Custom
