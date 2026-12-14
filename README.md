@@ -17,7 +17,17 @@ Eiras Odoo Addons
 
 [//]: # (addons)
 
-This part will be replaced when running the oca-gen-addons-table script from OCA/maintainer-tools.
+Available addons
+----------------
+addon | version | maintainers | summary
+--- | --- | --- | ---
+[eiras_account_custom](eiras_account_custom/) | 16.0.1.0.0 |  | Eiras Account Custom
+[eiras_fuel_stock_consume_custom](eiras_fuel_stock_consume_custom/) | 16.0.1.0.0 |  | Eiras customization for Fuel Stock Consume: adds initial and final register values to the fuel consumption
+[eiras_l10n_br_nfse_obra_custom](eiras_l10n_br_nfse_obra_custom/) | 16.0.1.1.1 |  | Adds construction site (Obra) data to invoices and sends it in the Focus NFe NFSe Municipal payload
+[eiras_purchase_custom](eiras_purchase_custom/) | 16.0.1.0.0 |  | Eiras Purchase Custom
+[eiras_purchase_request_custom](eiras_purchase_request_custom/) | 16.0.1.0.0 |  | Eiras Purchase Request Custom
+[l10n_br_coa_eiras](l10n_br_coa_eiras/) | 16.0.1.0.0 |  | Plano de Contas - Eiras
+[ticket_log_import_xls](ticket_log_import_xls/) | 16.0.1.0.0 |  | Import ticket log data from XLS/XLSX files (fuel and toll)
 
 [//]: # (end addons)
 
