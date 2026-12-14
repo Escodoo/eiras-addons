@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_payments_mode_tree" model="ir.ui.view">
+        <field
+            name="name"
+        >account.move.line.due.list.payment.mode (in eiras_account_custom)</field>
+        <field name="model">account.move.line</field>
+        <field
+            name="inherit_id"
+            ref="account_due_list_payment_mode.view_payments_mode_tree"
+        />
+        <field name="arch" type="xml">
+            <field name="date_maturity" position="after">
+                <field name="payment_mode_id" position="move" />
+            </field>
+        </field>
+    </record>
+</odoo>
