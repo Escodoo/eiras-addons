@@ -1,0 +1,484 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* eiras_fleet_preventive
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.constraint,message:eiras_fleet_preventive.constraint_fleet_vehicle_preventive_unique_vehicle
+msgid "A vehicle can have only one preventive maintenance record."
+msgstr "Cada veículo pode ter apenas um registro de preventiva."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__activity_ids
+msgid "Activities"
+msgstr "Atividades"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__alert_user_id
+msgid "Alert Recipient"
+msgstr "Responsável pelo alerta"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__responsible_id
+msgid "Alert Recipient Override"
+msgstr "Responsável específico pelo alerta"
+
+#. module: eiras_fleet_preventive
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_form
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Archived"
+msgstr "Arquivado"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,help:eiras_fleet_preventive.field_fleet_vehicle_preventive__responsible_id
+msgid "By default, alerts are assigned to the vehicle's fleet manager."
+msgstr "Por padrão, os alertas são atribuídos ao gestor de Frota do veículo."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__category_id
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Category"
+msgstr "Categoria"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__current_reading
+msgid "Current Reading"
+msgstr "Leitura atual"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__reading_date
+msgid "Date"
+msgstr "Data da leitura"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,help:eiras_fleet_preventive.field_fleet_vehicle_preventive__target_reading
+msgid ""
+"Enter the first pending milestone confirmed from the vehicle's service "
+"history. Changing it restarts the schedule from this value."
+msgstr ""
+"Informe o primeiro marco pendente de acordo com o histórico de revisões do "
+"veículo. Ao alterar o valor, o acompanhamento recomeça a partir dele."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__target_revision
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_maintenance_request__fleet_preventive_revision
+msgid "Schedule Revision"
+msgstr "Revisão da programação"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan,name:eiras_fleet_preventive.fleet_preventive_plan_hours
+msgid "Equipment by hours"
+msgstr "Equipamentos por horas"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model,name:eiras_fleet_preventive.model_fleet_preventive_plan
+msgid "Fleet preventive maintenance plan"
+msgstr "Plano de manutenção preventiva da frota"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model,name:eiras_fleet_preventive.model_fleet_vehicle_preventive
+msgid "Fleet preventive maintenance tracking"
+msgstr "Acompanhamento de preventivas da frota"
+
+#. module: eiras_fleet_preventive
+#: model:ir.actions.server,name:eiras_fleet_preventive.ir_cron_sync_preventive_activities_ir_actions_server
+#: model:ir.cron,cron_name:eiras_fleet_preventive.ir_cron_sync_preventive_activities
+msgid "Fleet: Sync Preventive Maintenance Activities"
+msgstr "Frota - Atualizar atividades de preventivas"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: eiras_fleet_preventive
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__last_reading_id
+msgid "Last Reading"
+msgstr "Última leitura"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__location
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Location / work site"
+msgstr "Localização / obra"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,help:eiras_fleet_preventive.field_fleet_vehicle_preventive__location
+msgid "Location of the vehicle (garage, ...)"
+msgstr "Localização do veículo (garagem, obra etc.)"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__message_ids
+msgid "Messages"
+msgstr "Mensagens"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields.selection,name:eiras_fleet_preventive.selection__fleet_vehicle_preventive__status__missing
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Missing data"
+msgstr "Sem dados"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__model_id
+msgid "Model"
+msgstr "Modelo"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan__name
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan_cycle__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: eiras_fleet_preventive
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Needs Attention"
+msgstr "Requer atenção"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__next_service_reading
+msgid "Next Service Target"
+msgstr "Próxima revisão"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,help:eiras_fleet_preventive.field_fleet_preventive_plan__warning_margin
+msgid "Notify the fleet team when the remaining usage is within this margin."
+msgstr "Notifica a equipe de Frota quando o saldo entra nesta faixa."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields.selection,name:eiras_fleet_preventive.selection__fleet_vehicle_preventive__status__overdue
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Overdue"
+msgstr "Vencida"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__plan_id
+msgid "Plan"
+msgstr "Plano"
+
+#. module: eiras_fleet_preventive
+#: model:ir.actions.act_window,name:eiras_fleet_preventive.fleet_vehicle_preventive_action
+#: model:ir.ui.menu,name:eiras_fleet_preventive.fleet_vehicle_preventive_menu
+#: model:mail.activity.type,name:eiras_fleet_preventive.mail_activity_type_preventive
+msgid "Preventive Maintenance"
+msgstr "Preventivas"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_model_category__preventive_plan_id
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_maintenance_request__fleet_preventive_plan_id
+msgid "Preventive Maintenance Plan"
+msgstr "Plano de preventiva"
+
+#. module: eiras_fleet_preventive
+#: model:ir.actions.act_window,name:eiras_fleet_preventive.fleet_preventive_plan_action
+#: model:ir.ui.menu,name:eiras_fleet_preventive.fleet_preventive_plan_menu
+msgid "Preventive Maintenance Plans"
+msgstr "Planos de preventiva"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle__preventive_odometer_ids
+msgid "Preventive Odometer"
+msgstr "Leituras do medidor"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__priority
+msgid "Priority"
+msgstr "Prioridade"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__balance
+msgid "Remaining Usage"
+msgstr "Saldo para revisão"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields.selection,name:eiras_fleet_preventive.selection__fleet_vehicle_preventive__status__to_schedule
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Schedule a stop"
+msgstr "Programar parada"
+
+#. module: eiras_fleet_preventive
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_form
+msgid "Settings"
+msgstr "Configurações"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__status
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Status"
+msgstr "Situação"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.constraint,message:eiras_fleet_preventive.constraint_fleet_vehicle_preventive_nonnegative_target
+msgid "The next service target must be greater than or equal to zero."
+msgstr "A leitura da próxima revisão deve ser maior ou igual a zero."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.constraint,message:eiras_fleet_preventive.constraint_fleet_preventive_plan_nonnegative_margins
+msgid ""
+"The warning and tolerance margins must be greater than or equal to zero."
+msgstr "As margens de aviso e de tolerância devem ser maiores ou iguais a zero."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan__tolerance_margin
+msgid "Tolerance Margin"
+msgstr "Margem de tolerância"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan__unit
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__unit
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_maintenance_request__fleet_preventive_unit
+msgid "Unit"
+msgstr "Unidade"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,help:eiras_fleet_preventive.field_fleet_preventive_plan__tolerance_margin
+msgid "Usage allowed beyond the target before maintenance is marked overdue."
+msgstr "Quanto pode exceder a leitura da próxima revisão antes de ela ser considerada vencida."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model,name:eiras_fleet_preventive.model_fleet_vehicle
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__vehicle_id
+msgid "Vehicle"
+msgstr "Veículo"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__plan_override_id
+msgid "Vehicle Plan Override"
+msgstr "Plano específico do veículo"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan,name:eiras_fleet_preventive.fleet_preventive_plan_kilometers
+msgid "Vehicles by mileage"
+msgstr "Veículos por quilometragem"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan__warning_margin
+msgid "Warning Margin"
+msgstr "Antecedência do alerta"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields.selection,name:eiras_fleet_preventive.selection__fleet_vehicle_preventive__status__tolerance
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_search
+msgid "Within tolerance"
+msgstr "Tolerância"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__vehicle_active
+msgid "Vehicle Active"
+msgstr "Veículo ativo"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__target_reading
+msgid "Initial Service Target"
+msgstr "Marco inicial da revisão"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__next_cycle_ids
+msgid "Upcoming Cycles"
+msgstr "Ciclos da próxima revisão"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan__cycle_ids
+msgid "Maintenance Cycles"
+msgstr "Ciclos de manutenção"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan_cycle__interval
+msgid "Interval"
+msgstr "Intervalo"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_preventive_plan_cycle__checklist
+msgid "Checklist"
+msgstr "Lista de serviços"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,help:eiras_fleet_preventive.field_fleet_preventive_plan_cycle__checklist
+msgid "Enter one service per line."
+msgstr "Informe um serviço por linha."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_fleet_vehicle_preventive__request_ids
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_form
+msgid "Maintenance Requests"
+msgstr "Ordens de manutenção"
+
+#. module: eiras_fleet_preventive
+#: model_terms:ir.ui.view,arch_db:eiras_fleet_preventive.fleet_vehicle_preventive_view_form
+msgid "Open Preventive Request"
+msgstr "Abrir OS preventiva"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_maintenance_request__fleet_preventive_vehicle_id
+msgid "Fleet Vehicle"
+msgstr "Veículo da frota"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.fields,field_description:eiras_fleet_preventive.field_maintenance_request__fleet_preventive_target
+msgid "Service Milestone"
+msgstr "Marco da revisão"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan,name:eiras_fleet_preventive.fleet_preventive_plan_light
+msgid "Light Vehicles"
+msgstr "Veículos leves"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan,name:eiras_fleet_preventive.fleet_preventive_plan_medium
+msgid "Medium Utility Vehicles"
+msgstr "Utilitários médios"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan,name:eiras_fleet_preventive.fleet_preventive_plan_heavy
+msgid "Heavy Vehicles"
+msgstr "Veículos pesados"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan,name:eiras_fleet_preventive.fleet_preventive_plan_yellow
+msgid "Heavy Equipment"
+msgstr "Linha amarela"
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.constraint,message:eiras_fleet_preventive.constraint_fleet_preventive_plan_cycle_positive_interval
+msgid "The interval must be greater than zero."
+msgstr "O intervalo deve ser maior que zero."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.constraint,message:eiras_fleet_preventive.constraint_fleet_preventive_plan_cycle_unique_plan_interval
+msgid "Each interval can appear only once in a preventive maintenance plan."
+msgstr "Cada intervalo deve aparecer apenas uma vez no plano de manutenção preventiva."
+
+#. module: eiras_fleet_preventive
+#: model:ir.model.constraint,message:eiras_fleet_preventive.constraint_maintenance_request_unique_fleet_preventive_milestone
+msgid "A maintenance request already exists for this vehicle, plan and milestone."
+msgstr "Já existe uma ordem de manutenção para este veículo, plano e marco."
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_light_10000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_medium_10000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_heavy_20000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_yellow_500
+msgid "Basic"
+msgstr "Básica"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_light_20000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_medium_20000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_heavy_60000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_yellow_1000
+msgid "Intermediate"
+msgstr "Intermediária"
+
+#. module: eiras_fleet_preventive
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_light_60000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_medium_60000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_heavy_100000
+#: model:fleet.preventive.plan.cycle,name:eiras_fleet_preventive.fleet_preventive_cycle_yellow_5000
+msgid "Major"
+msgstr "Maior"
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/fleet_vehicle_preventive.py:0
+msgid "Preventive Maintenance Request"
+msgstr "Ordem de manutenção preventiva"
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/fleet_vehicle_preventive.py:0
+msgid "Set up a maintenance team for the vehicle's company."
+msgstr "Configure uma equipe de manutenção para a empresa do veículo."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/fleet_vehicle_preventive.py:0
+msgid "Set a plan and a service target, and log a compatible reading for an active vehicle."
+msgstr "Defina o plano e o marco da revisão e registre uma leitura compatível para um veículo ativo."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/fleet_vehicle_preventive.py:0
+msgid "The initial service target must be a finite number."
+msgstr "O marco inicial da revisão deve ser um número finito."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/fleet_vehicle_preventive.py:0
+msgid "Close or cancel the open preventive request before changing the service target."
+msgstr "Conclua ou cancele a OS preventiva aberta antes de alterar o marco da revisão."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/fleet_vehicle_preventive.py:0
+#, python-format
+msgid ""
+"The plan %s has no maintenance cycles. Choose a plan with cycles before "
+"opening a preventive request."
+msgstr ""
+"O plano %s não tem ciclos de manutenção. Escolha um plano com ciclos antes de "
+"abrir uma OS preventiva."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid "A completed preventive request cannot be deleted."
+msgstr "Uma OS preventiva concluída não pode ser excluída."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid ""
+"A completed preventive request cannot be cancelled. A fleet manager must move "
+"it back to an open stage first."
+msgstr ""
+"Uma OS preventiva concluída não pode ser cancelada. Antes, o gestor de Frota "
+"deve devolvê-la a um estágio aberto."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid "Only a fleet manager can reopen or discard a completed preventive request."
+msgstr "Somente o gestor de Frota pode reabrir ou descartar uma OS preventiva concluída."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid ""
+"A newer preventive request already covers this milestone. Use it instead of "
+"reopening this one."
+msgstr ""
+"Já existe uma OS preventiva mais nova para este marco. Use essa OS em vez de "
+"reabrir a antiga."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid "This vehicle is not ready for a preventive request."
+msgstr "Este veículo ainda não está configurado para abrir uma OS preventiva."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid "For items marked [T], confirm the replacement interval in the manufacturer's manual."
+msgstr "Nos itens marcados com [T], confirme o prazo de troca no manual do fabricante."
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+#, python-format
+msgid "Preventive maintenance - %s"
+msgstr "Manutenção preventiva - %s"
+
+#. module: eiras_fleet_preventive
+#: code:addons/eiras_fleet_preventive/models/maintenance_request.py:0
+msgid "The vehicle, plan, milestone, company and type are fixed for a fleet preventive request."
+msgstr "O veículo, o plano, o marco, a empresa e o tipo ficam fixos na OS preventiva da frota."

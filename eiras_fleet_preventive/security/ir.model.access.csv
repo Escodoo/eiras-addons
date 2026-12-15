@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fleet_preventive_plan_user,fleet.preventive.plan user,model_fleet_preventive_plan,fleet.fleet_group_user,1,0,0,0
+access_fleet_preventive_plan_manager,fleet.preventive.plan manager,model_fleet_preventive_plan,fleet.fleet_group_manager,1,1,1,1
+access_fleet_preventive_plan_cycle_user,fleet.preventive.plan.cycle user,model_fleet_preventive_plan_cycle,fleet.fleet_group_user,1,0,0,0
+access_fleet_preventive_plan_cycle_manager,fleet.preventive.plan.cycle manager,model_fleet_preventive_plan_cycle,fleet.fleet_group_manager,1,1,1,1
+access_fleet_vehicle_preventive_user,fleet.vehicle.preventive user,model_fleet_vehicle_preventive,fleet.fleet_group_user,1,0,0,0
+access_fleet_vehicle_preventive_manager,fleet.vehicle.preventive manager,model_fleet_vehicle_preventive,fleet.fleet_group_manager,1,1,1,1
